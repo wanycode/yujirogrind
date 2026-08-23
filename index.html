@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>YujiroGrind - Premium Coaching</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💪</text></svg>">
+</head>
+<body>
+    <!-- Mobile Navigation -->
+    <div class="mobile-nav-overlay" id="mobileNavOverlay"></div>
+    <nav class="mobile-nav" id="mobileNav">
+        <div class="mobile-nav-header">
+            <div class="logo">YujiroGrind</div>
+            <button class="close-nav" id="closeNav">×</button>
+        </div>
+        <div class="mobile-nav-links">
+            <a href="#" class="mobile-nav-link active" data-page="dashboard">
+                <span class="nav-icon">📊</span>
+                <span>Dashboard</span>
+            </a>
+            <a href="#" class="mobile-nav-link" data-page="clients">
+                <span class="nav-icon">👥</span>
+                <span>Clients</span>
+            </a>
+            <a href="#" class="mobile-nav-link" data-page="stats">
+                <span class="nav-icon">📈</span>
+                <span>Stats</span>
+            </a>
+            <div class="mobile-nav-section">
+                <span class="nav-section-title">Préférences</span>
+                <button class="mobile-nav-link" id="themeToggle">
+                    <span class="nav-icon">🌙</span>
+                    <span>Mode sombre</span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Header -->
+    <header class="modern-header">
+        <div class="header-container">
+            <button class="menu-toggle" id="menuToggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+            <div class="logo">YujiroGrind</div>
+            <nav class="desktop-nav">
+                <a href="#" class="nav-link active" data-page="dashboard">
+                    <span>📊</span>
+                    <span>Dashboard</span>
+                </a>
+                <a href="#" class="nav-link" data-page="clients">
+                    <span>👥</span>
+                    <span>Clients</span>
+                </a>
+                <a href="#" class="nav-link" data-page="stats">
+                    <span>📈</span>
+                    <span>Stats</span>
+                </a>
+            </nav>
+            <div class="header-actions">
+                <button class="icon-btn" id="themeToggleDesktop" title="Changer de thème">
+                    <span class="icon">🌙</span>
+                </button>
+                <button class="icon-btn" id="notificationsBtn" title="Notifications">
+                    <span class="icon">🔔</span>
+                    <span class="badge hidden">0</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="modern-main">
+        <!-- DASHBOARD -->
+        <section id="dashboard" class="page active">
+            <div class="page-header">
+                <div>
+                    <h1 class="page-title">Tableau de bord</h1>
+                    <p class="page-subtitle">Bienvenue, Coach ! Voici votre activité du jour.</p>
+                </div>
+                <div class="header-date" id="currentDate"></div>
+            </div>
+
+            <!-- Stats Cards -->
+            <div class="stats-grid">
+                <div class="stat-card primary tilt-3d">
+                    <div class="stat-icon">👥</div>
+                    <div class="stat-content">
+                        <div class="stat-value" id="totalClients">0</div>
+                        <div class="stat-label">Clients actifs</div>
+                    </div>
+                    <div class="stat-trend positive">
+                        <span>↑</span>
+                        <span>Actifs</span>
+                    </div>
+                </div>
+
+                <div class="stat-card secondary tilt-3d">
+                    <div class="stat-icon">🏋️</div>
+                    <div class="stat-content">
+                        <div class="stat-value" id="monthlySessions">0</div>
+                        <div class="stat-label">Séances ce mois</div>
+                    </div>
+                    <div class="stat-trend">
+                        <span>📅</span>
+                        <span>Ce mois</span>
+                    </div>
+                </div>
+
+                <div class="stat-card accent tilt-3d">
+                    <div class="stat-icon">⚡</div>
+                    <div class="stat-content">
+                        <div class="stat-value" id="totalVolume">0 kg</div>
+                        <div class="stat-label">Volume total</div>
+                    </div>
+                    <div class="stat-trend positive">
+                        <span>↑</span>
+                        <span>Total</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Quick Actions -->
+            <div class="quick-actions">
+                <button class="quick-action-btn action-highlight tilt-3d" data-page="clients">
+                    <span class="action-icon">➕</span>
+                    <span>Nouveau client</span>
+                </button>
+                <button class="quick-action-btn action-highlight tilt-3d" id="quickSessionBtn">
+                    <span class="action-icon">📝</span>
+                    <span>Nouvelle séance</span>
+                </button>
+                <button class="quick-action-btn tilt-3d" data-page="stats">
+                    <span class="action-icon">📈</span>
+                    <span>Statistiques</span>
+                </button>
+            </div>
+
+            <!-- Recent Activity -->
+            <div class="activity-section">
+                <div class="section-header">
+                    <h2>Activité récente</h2>
+                    <button class="view-all-btn" data-page="clients">Voir tout →</button>
+                </div>
+                <div class="activity-list" id="recentActivity">
+                    <div class="empty-state">
+                        <div class="empty-icon">📭</div>
+                        <p>Aucune activité récente</p>
+                        <small>Commencez par ajouter des clients et des séances</small>
+                    </div>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- STATS -->
+        <section id="stats" class="page">
+            <div class="page-header">
+                <div>
+                    <h1 class="page-title">Statistiques</h1>
+                    <p class="page-subtitle">Analyse détaillée de la progression de chaque client</p>
+                </div>
+            </div>
+
+            <!-- Client Selector -->
+            <div class="stats-client-selector" id="statsClientSelector"></div>
+
+            <!-- Stats Content -->
+            <div id="statsContent"></div>
+        </section>
+
+        <!-- CLIENTS -->
+        <section id="clients" class="page">
+            <div class="page-header">
+                <div>
+                    <button class="back-link" data-page="dashboard">
+                        <span>←</span>
+                        <span>Dashboard</span>
+                    </button>
+                    <h1 class="page-title">Clients</h1>
+                    <p class="page-subtitle">Gérez et suivez la progression de vos élèves</p>
+                </div>
+                <button class="btn-primary btn-large" id="addClientModalBtn">
+                    <span>➕</span>
+                    <span>Nouveau client</span>
+                </button>
+            </div>
+
+            <!-- Search and Filter -->
+            <div class="search-filter-bar">
+                <div class="search-box">
+                    <span class="search-icon">🔍</span>
+                    <input type="text" id="clientSearch" placeholder="Rechercher un client...">
+                </div>
+                <div class="filter-buttons">
+                    <button class="filter-btn active" data-filter="all">Tous</button>
+                    <button class="filter-btn" data-filter="active">Actifs</button>
+                    <button class="filter-btn" data-filter="inactive">Inactifs</button>
+                </div>
+            </div>
+
+            <!-- Clients Grid -->
+            <div class="clients-grid" id="clientsGrid">
+                <!-- Les clients seront ajoutés ici -->
+            </div>
+        </section>
+
+        <!-- CLIENT DETAIL -->
+        <section id="clientDetail" class="page">
+            <div class="client-detail-header">
+                <button class="back-btn" id="backToClients">
+                    <span>←</span>
+                    <span>Retour</span>
+                </button>
+                <div class="client-info-header">
+                    <h1 id="clientDetailName">Nom du client</h1>
+                    <span class="client-status active">Actif</span>
+                </div>
+                <div class="client-actions">
+                    <button class="icon-btn" id="exportClientBtn" title="Exporter le rapport en PNG">
+                        <span>📤</span>
+                    </button>
+                    <button class="icon-btn" id="editClientBtn" title="Modifier">
+                        <span>✏️</span>
+                    </button>
+                    <button class="icon-btn danger" id="deleteClientBtn" title="Supprimer">
+                        <span>🗑️</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Client Stats -->
+            <div class="client-stats-grid">
+                <div class="client-stat-card">
+                    <div class="stat-icon-wrapper">🏋️</div>
+                    <div class="stat-info">
+                        <div class="stat-value" id="clientTotalSessions">0</div>
+                        <div class="stat-label">Séances totales</div>
+                    </div>
+                </div>
+                <div class="client-stat-card">
+                    <div class="stat-icon-wrapper">⚡</div>
+                    <div class="stat-info">
+                        <div class="stat-value" id="clientTotalVolume">0 kg</div>
+                        <div class="stat-label">Volume total</div>
+                    </div>
+                </div>
+                <div class="client-stat-card">
+                    <div class="stat-icon-wrapper">📅</div>
+                    <div class="stat-info">
+                        <div class="stat-value" id="clientLastSession">-</div>
+                        <div class="stat-label">Dernière séance</div>
+                    </div>
+                </div>
+                <div class="client-stat-card">
+                    <div class="stat-icon-wrapper">🔥</div>
+                    <div class="stat-info">
+                        <div class="stat-value" id="clientStreak">0</div>
+                        <div class="stat-label">Série actuelle</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Progress Chart -->
+            <div class="progress-section">
+                <div class="section-header">
+                    <h2>Progression</h2>
+                    <select class="time-filter" id="progressTimeFilter">
+                        <option value="7">7 jours</option>
+                        <option value="30" selected>30 jours</option>
+                        <option value="90">90 jours</option>
+                    </select>
+                </div>
+                <div class="chart-container" id="progressChart">
+                    <!-- Chart will be rendered here -->
+                </div>
+            </div>
+
+            <!-- Add Session Form -->
+            <div class="session-form-section">
+                <div class="section-header">
+                    <h2>Ajouter une séance</h2>
+                    <div class="header-actions">
+                        <button class="btn-secondary" id="clearSessionForm">Effacer</button>
+                        <button class="btn-primary btn-large" id="quickAddSession">
+                            <span>⚡</span>
+                            <span>Ajout rapide</span>
+                        </button>
+                    </div>
+                </div>
+                <form id="sessionForm" class="modern-form">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Date</label>
+                            <input type="date" id="sessionDate" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Type de séance</label>
+                            <select id="sessionType">
+                                <option value="force">Force</option>
+                                <option value="hypertrophie">Hypertrophie</option>
+                                <option value="endurance">Endurance</option>
+                                <option value="cardio">Cardio</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div id="exercisesContainer">
+                        <!-- Exercices seront ajoutés ici -->
+                    </div>
+                    
+                    <button type="button" id="addExerciseBtn" class="btn-outline">
+                        <span>➕</span>
+                        <span>Ajouter un exercice</span>
+                    </button>
+                    
+                    <div class="form-group">
+                        <label>Notes de séance</label>
+                        <textarea id="sessionNotes" placeholder="Observations, sensations, remarques..."></textarea>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Humeur du client</label>
+                        <div class="mood-selector">
+                            <button type="button" class="mood-btn" data-mood="great">😄</button>
+                            <button type="button" class="mood-btn" data-mood="good">🙂</button>
+                            <button type="button" class="mood-btn" data-mood="neutral">😐</button>
+                            <button type="button" class="mood-btn" data-mood="bad">😕</button>
+                            <button type="button" class="mood-btn" data-mood="terrible">😢</button>
+                        </div>
+                    </div>
+                    
+                    <button type="submit" class="btn-primary">
+                        <span>💾</span>
+                        <span>Enregistrer la séance</span>
+                    </button>
+                </form>
+            </div>
+
+            <!-- Client History -->
+            <div class="history-section">
+                <div class="section-header">
+                    <h2>Historique des séances</h2>
+                    <div class="history-filters">
+                        <button class="filter-chip active" data-period="all">Tout</button>
+                        <button class="filter-chip" data-period="week">Semaine</button>
+                        <button class="filter-chip" data-period="month">Mois</button>
+                    </div>
+                </div>
+                <div class="history-list" id="clientHistory">
+                    <!-- L'historique sera ajouté ici -->
+                </div>
+            </div>
+
+            <!-- Client Notes -->
+            <div class="notes-section">
+                <div class="section-header">
+                    <h2>Annotations et bilan</h2>
+                    <button class="btn-secondary" id="saveAnnotationsBtn">Enregistrer</button>
+                </div>
+                <div class="notes-editor">
+                    <textarea id="clientAnnotations" placeholder="Annotations générales, bilan de progression, objectifs personnels, remarques importantes..."></textarea>
+                    <div class="notes-tips">
+                        <span>💡 Conseil : Décrivez les objectifs à court et long terme</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Add Client Modal -->
+    <div class="modal" id="addClientModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Ajouter un nouveau client</h2>
+                <button class="modal-close" id="closeAddClientModal">×</button>
+            </div>
+            <form id="addClientForm" class="modern-form">
+                <div class="form-group">
+                    <label>Nom complet</label>
+                    <input type="text" id="newClientName" placeholder="Ex: Jean Dupont" required>
+                </div>
+                <div class="form-group">
+                    <label>Email (optionnel)</label>
+                    <input type="email" id="newClientEmail" placeholder="jean@email.com">
+                </div>
+                <div class="form-group">
+                    <label>Téléphone (optionnel)</label>
+                    <input type="tel" id="newClientPhone" placeholder="06 12 34 56 78">
+                </div>
+                <div class="form-group">
+                    <label>Objectif principal</label>
+                    <select id="newClientGoal">
+                        <option value="force">Prise de force</option>
+                        <option value="hypertrophie">Hypertrophie</option>
+                        <option value="mass">Prise de masse</option>
+                        <option value="seche">Sèche</option>
+                        <option value="perte">Perte de poids</option>
+                        <option value="sante">Santé et forme</option>
+                        <option value="custom">✍️ Écrire mon objectif...</option>
+                    </select>
+                    <input type="text" id="newClientCustomGoal" class="custom-goal-input" placeholder="Ex: Préparer un marathon, force athlétique..." maxlength="60">
+                </div>
+                <div class="form-actions">
+                    <button type="button" class="btn-secondary" id="cancelAddClient">Annuler</button>
+                    <button type="submit" class="btn-primary">Ajouter le client</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Toast Notifications -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <!-- Aurora Background -->
+    <div class="aurora-bg" aria-hidden="true">
+        <div class="aurora-blob b1"></div>
+        <div class="aurora-blob b2"></div>
+        <div class="aurora-blob b3"></div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
